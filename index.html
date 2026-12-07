@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090c17" />
+  <title>EMBERFALL // Dungeon Crawler</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><span>EMBERFALL</span><small>// DUNGEON CRAWLER</small></div>
+      <div class="top-actions"><span class="floor-chip" id="floorChip">FLOOR 01 / 05</span><button class="icon-button" id="soundBtn" aria-label="Toggle sound">◒</button></div>
+    </header>
+
+    <section class="game-wrap">
+      <div class="hud hud-left">
+        <div class="player-card"><div class="avatar">⚔</div><div><span class="eyebrow">WANDERER</span><strong>ASH KNIGHT</strong></div></div>
+        <div class="stat-block"><div class="stat-label"><span>VITALITY</span><b id="hpText">100 / 100</b></div><div class="bar"><i id="hpBar"></i></div></div>
+        <div class="stat-block"><div class="stat-label"><span>XP / NEXT RANK</span><b id="xpText">0 / 100</b></div><div class="bar xp"><i id="xpBar"></i></div></div><div class="run-mini"><span>DEFEATED</span><b id="killsText">0</b></div>
+      </div>
+      <div class="hud hud-right"><div class="score"><span class="eyebrow">SOUL SHARDS</span><strong id="scoreText">0000</strong></div><div class="room-note" id="roomNote">ENTER THE RUINS</div></div>
+      <canvas id="gameCanvas" width="1200" height="700" aria-label="Dungeon game area"></canvas>
+
+      <div class="touch-controls" aria-label="Touch controls">
+        <div class="joystick" id="joystick" aria-label="Move"><div class="stick" id="stick"></div></div><div class="action-cluster"><button class="touch-action" id="dashBtn">DASH<br><small>BURST</small></button><button class="touch-action attack" id="attackBtn">ATTACK<br><small>STRIKE</small></button></div>
+      </div>
+      <div class="desktop-hint">WASD / ARROWS <span>MOVE</span> &nbsp; SPACE <span>DASH</span> &nbsp; CLICK <span>ATTACK</span></div>
+    </section>
+  </main>
+
+  <div class="modal-overlay active" id="tutorialModal">
+    <div class="modal tutorial-modal">
+      <div class="modal-kicker">// FIELD MANUAL 001</div><h1>DESCEND INTO<br><em>EMBERFALL</em></h1>
+      <p class="lead">Five floors. One cursed relic. No way back.</p>
+      <div class="tutorial-grid"><div><span class="tutorial-icon">⌘</span><strong>MOVE</strong><p>Drag the large joystick to weave through the ruins.</p></div><div><span class="tutorial-icon">✧</span><strong>STRIKE</strong><p>Tap the large ATTACK button to swing your blade.</p></div><div><span class="tutorial-icon">➤</span><strong>DASH</strong><p>Tap DASH for a quick burst. Use it to escape red attacks.</p></div></div>
+      <div class="tutorial-footer"><span><i class="dot green"></i>Start with the scout room</span><span><i class="dot orange"></i>Defeat all enemies to unlock the gate</span></div>
+      <button class="primary-button" id="startBtn">ENTER THE DUNGEON <span>→</span></button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="upgradeModal"><div class="modal choice-modal"><div class="modal-kicker">// FLOOR CLEARED</div><h2>CHOOSE YOUR EDGE</h2><p class="muted">The deeper you go, the sharper you become.</p><div class="upgrade-grid" id="upgradeGrid"></div></div></div>
+  <div class="modal-overlay" id="healModal"><div class="modal rest-modal"><div class="modal-kicker">// SAFE ROOM</div><div class="rest-icon">✦</div><h2>THE FIRE STILL BURNS</h2><p class="muted">A brief silence before the next descent.</p><div class="heal-readout"><span>VITALITY RESTORED</span><strong id="healReadout">+35 HP</strong></div><button class="primary-button" id="nextFloorBtn">DESCEND TO FLOOR <span id="nextFloorNumber">02</span> →</button></div></div>
+  <div class="modal-overlay" id="gameOverModal"><div class="modal run-summary"><div class="modal-kicker" id="endKicker">// RUN TERMINATED</div><div class="rest-icon danger" id="endIcon">×</div><h2 id="endTitle">THE RUINS CLAIM YOU</h2><p class="muted" id="endSubtitle">Your ember goes dark, but the dungeon remains.</p><div class="run-result-grid"><div><span>FLOOR REACHED</span><strong id="endFloor">01</strong></div><div><span>SOUL SHARDS</span><strong id="endScore">0000</strong></div><div><span>MONSTERS</span><strong id="endKills">00</strong></div><div class="moment"><span>BEST MOMENT</span><strong id="bestMoment">—</strong></div></div><div class="personal-best" id="personalBest">PERSONAL BEST <b id="personalBestScore">0000</b></div><button class="primary-button" id="retryBtn">TRY AGAIN <span>↻</span></button></div></div>
+
+  <script src="game.js"></script>
+</body>
+</html>
